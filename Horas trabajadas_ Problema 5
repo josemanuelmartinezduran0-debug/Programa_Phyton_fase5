@@ -1,0 +1,28 @@
+Datos_trabajadores = [
+    ["Danna", 8, 8, 8, 8, 8],
+    ["Ivan", 7, 7, 8, 8, 9],
+    ["Sara", 7, 7, 8, 8, 8],
+    ["Juan", 10, 9, 8, 8, 8]
+]
+def calcular_jornada(recurso):
+
+    nombre = recurso[0]
+
+    total_horas = sum(recurso[1:6])
+
+    if total_horas >= 40:
+        clasificacion = "sobretiempo"
+    else:
+        clasificacion ="horario estandar"
+
+    return nombre, total_horas, clasificacion 
+print("REPORTE DE HORAS SEMANALES")
+print("------------------------------")
+
+for recurso in Datos_trabajadores:
+    nombre, total, clasificacion = calcular_jornada(recurso)
+
+    print(f"recurso: {nombre}")
+    print(f"total de horas: {total}")
+    print(f"clasificacion: {clasificacion}")
+    print("------------------------------")
